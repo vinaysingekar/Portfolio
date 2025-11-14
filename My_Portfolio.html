@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinay Kumar - Aspiring Software Engineer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Custom styles combining the user's requirements */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background */
+            color: #c9d1d9; /* Light text */
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Enables smooth scrolling when clicking nav links */
+        }
+
+        /* Enforce user's base header styles */
+        #header {
+            transition: ease-in-out 0s;
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            z-index: 997;
+            overflow-y: auto;
+        }
+        
+        /* Enforce user's container styles for centering and padding, now limiting max-width to 540px */
+        .container {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+            max-width: 540px; /* UPDATED: Max width set to 540px as requested */
+        }
+
+        /* Enforce user's header container flex rules */
+        #header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Utility classes for styling */
+        .section-title {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700; /* font-bold */
+            color: #58a6ff; /* Blue accent */
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            bottom: -10px;
+            left: 25%;
+            background-color: #2fb979; /* Green accent */
+            border-radius: 9999px;
+        }
+
+        .card {
+            background-color: #161b22;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+            border: 1px solid #30363d;
+        }
+        
+        /* CSS to display the name when body.scrolled is present */
+        body.scrolled #scroll-name {
+            opacity: 1;
+            /* Ensure it is clickable/visible when scrolled */
+            pointer-events: auto; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HERO SECTION (Header) -->
+    <header id="header" class="header-tops bg-cover bg-center" style="background-image: linear-gradient(rgba(13, 17, 23, 0.95), rgba(13, 17, 23, 0.95)), url('https://placehold.co/1920x1080/131b25/c9d1d9?text=Coding+Background');">
+        <div class="container">
+            <!-- The h1 from the original DOM structure -->
+            <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-4 animate-pulse">
+                VINAY KUMAR
+            </h1>
+            <p class="text-2xl sm:text-3xl font-light text-gray-300">
+                <span class="text-green-400 font-medium">Aspiring Software Engineer</span>
+            </p>
+            <div class="mt-8">
+                <a href="#about" class="inline-block px-8 py-3 text-lg font-semibold text-white bg-green-600 rounded-full shadow-lg hover:bg-green-700 transition duration-300 transform hover:scale-105">
+                    Explore My Profile
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR - NOW WITH DIVIDERS AND SCROLL NAME -->
+    <nav id="navbar" class="sticky top-0 z-[1000] bg-[#161b22] shadow-xl border-b border-[#30363d] p-3 relative">
+        
+        <!-- SCROLL NAME ELEMENT (TOP-LEFT CORNER) -->
+        <div id="scroll-name" 
+             class="absolute top-1/2 left-4 
+                    -translate-y-1/2 text-lg font-extrabold text-transparent bg-clip-text 
+                    bg-gradient-to-r from-blue-400 to-cyan-400 
+                    opacity-0 transition-opacity duration-300 
+                    pointer-events-none"
+        >
+            Vinay Kumar
+        </div>
+
+        <div class="container mx-auto max-w-[540px]">
+            <!-- ADDED divide-x and divide-gray-600 for vertical line separators -->
+            <!-- Used justify-around and flex-1/text-center for clean, balanced spacing -->
+            <ul class="flex justify-around text-sm sm:text-base font-medium divide-x divide-gray-600">
+                <li class="flex-1 text-center"><a href="#about" class="block py-1 text-gray-400 hover:text-green-400 transition duration-200">About</a></li>
+                <li class="flex-1 text-center"><a href="#skills" class="block py-1 text-gray-400 hover:text-green-400 transition duration-200">Skills</a></li>
+                <li class="flex-1 text-center"><a href="#projects" class="block py-1 text-gray-400 hover:text-green-400 transition duration-200">Projects</a></li>
+                <li class="flex-1 text-center"><a href="#education" class="block py-1 text-gray-400 hover:text-green-400 transition duration-200"> Education </a></li>
+                <li class="flex-1 text-center"><a href="#certifications" class="block py-1 text-gray-400 hover:text-green-400 transition duration-200"> Certifications </a></li>
+                <li class="flex-1 text-center"><a href="#contact" class="block py-1 text-gray-400 hover:text-green-400 transition duration-200"> Contact </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="py-16 md:py-24">
+        
+        <!-- ABOUT SECTION -->
+        <section id="about" class="container mx-auto">
+            <h2 class="section-title text-center mb-16">About Me</h2>
+            <div class="card max-w-4xl mx-auto">
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    Highly motivated and detail-oriented B.Tech student with
+                    strong foundations in Full Stack Development, Data Structures & Algorithms,
+                    and Modern Web Technologies. Experienced in building responsive and interactive
+                    applications using React.js, Java, and SQL. Demonstrated ability to solve
+                    real-world problems with a collaborative, growth-focused mindset. Eager to
+                    leverage technical skills and hands-on project experience in a dynamic software
+                    development environment.
+                </p>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="container mx-auto mt-20">
+            <h2 class="section-title text-center mb-16">Core Skills</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                
+                <div class="card flex flex-col items-center hover:bg-[#1f242c] transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-orange-400 mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V8h10v2z"/></svg>
+                    <p class="text-lg font-medium text-blue-300">Java & SQL</p>
+                </div>
+
+                <div class="card flex flex-col items-center hover:bg-[#1f242c] transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-cyan-400 mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14l-4-4 1.41-1.41L10 13.17l6.59-6.59L18 8l-8 8z"/></svg>
+                    <p class="text-lg font-medium text-blue-300">DSA Proficiency</p>
+                </div>
+
+                <div class="card flex flex-col items-center hover:bg-[#1f242c] transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500 mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 16c-3.31 0-6-2.69-6-6h2c0 2.21 1.79 4 4 4s4-1.79 4-4-1.79-4-4-4c-.93 0-1.78.3-2.5.82l-1.42-1.42C8.38 7.37 10.19 6 12 6c3.31 0 6 2.69 6 6s-2.69 6-6 6z"/></svg>
+                    <p class="text-lg font-medium text-blue-300">React.js</p>
+                </div>
+
+                <div class="card flex flex-col items-center hover:bg-[#1f242c] transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-400 mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                    <p class="text-lg font-medium text-blue-300">Full Stack Dev</p>
+                </div>
+
+                <div class="card flex flex-col items-center hover:bg-[#1f242c] transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-yellow-400 mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zm0-8h14V7H7v2z"/></svg>
+                    <p class="text-lg font-medium text-blue-300">Web Technologies</p>
+                </div>
+                
+                <div class="card flex flex-col items-center hover:bg-[#1f242c] transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-fuchsia-400 mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 16c-3.31 0-6-2.69-6-6H4c0 4.41 3.59 8 8 8s8-3.59 8-8h-2c0 3.31-2.69 6-6 6z"/></svg>
+                    <p class="text-lg font-medium text-blue-300">Problem Solving</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION (UPDATED) -->
+        <section id="projects" class="container mx-auto mt-20">
+            <h2 class="section-title text-center mb-16">Projects</h2>
+            <div class="max-w-3xl mx-auto space-y-8">
+
+                 <!-- HTTP API with AWS Lambda and API Gateway (NEW) -->
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4c-3.72 0-6.75 2.87-7.1 6.64-1.35.53-2.4 1.83-2.4 3.32 0 2.21 1.79 4 4 4h13c2.21 0 4-1.79 4-4 0-2.05-1.53-3.79-3.65-3.96zM17 14h-4v4h-2v-4H7l5-5 5 5z"/></svg>
+                        HTTP API with AWS Lambda and API Gateway
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>Designed and deployed a highly scalable, serverless HTTP API using AWS API Gateway and AWS Lambda (Python).</li>
+                        <li>Implemented RESTful endpoints for CRUD operations on data stored in Amazon DynamoDB, ensuring low-latency data access.</li>
+                        <li>Project focuses on core cloud infrastructure, serverless architecture, and cost-efficient backend development.</li>
+                    </ul>
+                    <div class="mt-4 text-sm text-gray-500 italic">
+                        Technologies: AWS API Gateway, AWS Lambda (Python), Amazon DynamoDB, Serverless Architecture
+                    </div>
+                </div>
+                
+                <!-- AI-Powered Personal Fashion Stylist -->
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-400 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M18.8 3.5l-3.5 3.5h-5.6l-3.5-3.5h12.6zm-12.6 17l3.5-3.5h5.6l3.5 3.5h-12.6zm10.7-9.5c0 1.656-.957 3.033-2.222 3.655v5.345c0 .552-.448 1-1 1s-1-.448-1-1v-5.345c-1.265-.622-2.222-2-2.222-3.655 0-2.485 2.015-4.5 4.5-4.5s4.5 2.015 4.5 4.5z"/></svg>
+                        AI-Powered Personal Fashion Stylist
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>Developed a multimodal web application using the Google Gemini API (Imagen 3.0, `gemini-2.5-flash`) to deliver five unique, personalized outfit suggestions per user query.</li>
+                        <li>Successfully implemented photo-based analysis and concurrent API processing (`Promise.all`) to drastically reduce image generation latency and boost user experience.</li>
+                        <li>Project demonstrates expertise in advanced API integration, structured data handling, and building responsive, high-performance applications with Vanilla JavaScript/Tailwind CSS.</li>
+                    </ul>
+                    <div class="mt-4 text-sm text-gray-500 italic">
+                        Technologies: Gemini API, Vanilla JavaScript, Tailwind CSS, Image Generation (AI)
+                    </div>
+                </div>
+
+                <!-- AI Grammar Corrector App -->
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M14 12V4h2v4h4v2h-4v2h2v2h-2v4h-2v-4h-2v4h-2v-4h-2v2H6v-2h2v-2H6v-2h2V8H6V4h2v4h4V4h2v8z"/></svg>
+                        AI Grammar Corrector App
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>Engineered a full-stack grammar correction tool with Node.js + Express backend and HTML/JavaScript frontend, integrating Groq LLMs (LLaMA-2/Mixtral) for real-time, 98% accurate text refinement.</li>
+                        <li>Implemented secure REST APIs with `dotenv` configuration and delivered a responsive UI that reduced correction time by ~70%, enabling users to input, refine, and copy results instantly.</li>
+                    </ul>
+                    <!-- Placeholder for link if available -->
+                    <div class="mt-4 text-sm text-gray-500 italic">
+                        Technologies: Node.js, Express, HTML, JavaScript, Groq LLMs
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <!-- EDUCATION SECTION -->
+        <section id="education" class="container mx-auto mt-20">
+            <h2 class="section-title text-center mb-16">Education</h2>
+            <div class="max-w-3xl mx-auto space-y-8">
+                
+                <!-- B.Tech CSE -->
+                <div class="card flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">B.Tech in Computer Science and Engineering</h3>
+                        <p class="text-md text-gray-400">CMR Engineering College</p>
+                    </div>
+                    <span class="mt-2 md:mt-0 text-green-400 text-lg font-medium bg-[#30363d] px-3 py-1 rounded-full">2022 - 2026</span>
+                </div>
+
+                <!-- Inter Junior College -->
+                <div class="card flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Intermediate (MPC)</h3>
+                        <p class="text-md text-gray-400">Vidya Vikas Junior College</p>
+                    </div>
+                    <span class="mt-2 md:mt-0 text-green-400 text-lg font-medium bg-[#30363d] px-3 py-1 rounded-full">2020 - 2022</span>
+                </div>
+
+                <!-- High School -->
+                <div class="card flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">High School (10th Grade)</h3>
+                        <p class="text-md text-gray-400">Blue Bells High School</p>
+                    </div>
+                    <span class="mt-2 md:mt-0 text-green-400 text-lg font-medium bg-[#30363d] px-3 py-1 rounded-full">2019 - 2020</span>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS & ACHIEVEMENTS SECTION -->
+        <section id="certifications" class="container mx-auto mt-20">
+            <h2 class="section-title text-center mb-16">Certifications & Achievements</h2>
+            <div class="card space-y-4">
+                <div class="flex flex-col space-y-4">
+                    <!-- Smart Coder Certification -->
+                    <a href="https://smartinterviews.in/certificate/a7f3597c" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 text-lg text-gray-300 hover:text-green-400 transition duration-300 rounded-lg p-3 bg-[#1f242c] shadow-md hover:shadow-lg">
+                        <!-- Award/Certificate Icon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM12 9l-3 3h2v3h2v-3h2l-3-3z"/></svg>
+                        <span class="truncate">Smart Coder Certification (SmartInterviews)</span>
+                    </a>
+
+                    <!-- LeetCode Profile Achievement -->
+                    <a href="https://leetcode.com/u/VinaySingekar/" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 text-lg text-gray-300 hover:text-red-400 transition duration-300 rounded-lg p-3 bg-[#1f242c] shadow-md hover:shadow-lg">
+                        <!-- Code/Trophy Icon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" viewBox="0 0 24 24" fill="currentColor"><path d="M14.93 11.66l-1.42 1.41-1.41-1.41-1.42 1.41-1.41-1.41-1.42 1.41L6.93 11.66l-1.41 1.41-1.42-1.41L2.69 14.15l1.41 1.41-1.42 1.41 1.41 1.41 1.42-1.41 1.41 1.41 1.42-1.41 1.41 1.41 1.42-1.41 1.41 1.41 1.42-1.41 1.41 1.41 1.42-1.41-1.41-1.41 1.42-1.41-1.41-1.41-1.42 1.41-1.41-1.41zM20 2v2H4V2h16zM4 22h16v-2H4v2z"/></svg>
+                        <span class="truncate">LeetCode Profile (Competitive Programming)</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="container mx-auto mt-20">
+            <h2 class="section-title text-center mb-16">Contact Me</h2>
+            <div class="card space-y-4">
+                <div class="flex flex-col space-y-4">
+                    <!-- Mobile Number -->
+                    <a href="tel:+918328193222" class="flex items-center space-x-4 text-lg text-gray-300 hover:text-yellow-400 transition duration-300 rounded-lg p-3 bg-[#1f242c] shadow-md hover:shadow-lg">
+                        <!-- Phone Icon SVG (Using a standard one) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.129a11.042 11.042 0 005.516 5.516l1.128-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.717 21 3 14.283 3 6V5z"/></svg>
+                        <span class="truncate">+91 8328193222</span>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:singekarvinaykumar@gmail.com" class="flex items-center space-x-4 text-lg text-gray-300 hover:text-green-400 transition duration-300 rounded-lg p-3 bg-[#1f242c] shadow-md hover:shadow-lg">
+                        <!-- Mail Icon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2 4v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/></svg>
+                        <span class="truncate">singekarvinaykumar@gmail.com</span>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/singekarvinaykumar/" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 text-lg text-gray-300 hover:text-blue-400 transition duration-300 rounded-lg p-3 bg-[#1f242c] shadow-md hover:shadow-lg">
+                        <!-- LinkedIn Icon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.529-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <span class="truncate">LinkedIn Profile</span>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/VinaySingekar" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 text-lg text-gray-300 hover:text-cyan-400 transition duration-300 rounded-lg p-3 bg-[#1f242c] shadow-md hover:shadow-lg">
+                        <!-- GitHub Icon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.08-.737.082-.722.082-.722 1.192.085 1.815 1.226 1.815 1.226 1.066 1.812 2.796 1.288 3.465.987.108-.768.419-1.28.762-1.574-2.643-.295-5.418-1.325-5.418-5.932 0-1.312.466-2.387 1.228-3.226-.123-.303-.532-1.524.117-3.18 0 0 1.008-.323 3.301 1.228.956-.265 1.968-.397 2.97-.397.999 0 2.01.132 2.969.397 2.296-1.551 3.298-1.228 3.298-1.228.651 1.656.242 2.877.118 3.18.76.84 1.226 1.914 1.226 3.226 0 4.618-2.776 5.631-5.42 5.929.431.373.815 1.117.815 2.254v3.313c0 .318.192.694.797.575C20.564 21.794 24 17.292 24 12 24 5.373 18.627 0 12 0z"/></svg>
+                        <span class="truncate">GitHub Profile</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-16 py-6 border-t border-gray-700">
+        <div class="container mx-auto text-center text-gray-500 text-sm">
+            &copy; 2025 Vinay Kumar. Built with Code and Passion.
+        </div>
+    </footer>
+
+    <!-- JavaScript for scroll behavior -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to handle scroll event
+            function handleScroll() {
+                // Check if scrolled more than 100 pixels (past the initial view)
+                if (window.scrollY > 100) {
+                    document.body.classList.add('scrolled');
+                } else {
+                    document.body.classList.remove('scrolled');
+                }
+            }
+
+            // Add scroll listener
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+</body>
+</html>
